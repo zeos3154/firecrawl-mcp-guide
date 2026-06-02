@@ -1,25 +1,26 @@
-# Firecrawl MCP Guide
+# Agent Toolkit
 
-> 面向 AI Agent 的 Firecrawl MCP 安装、配置与踩坑指南。
+> AI Agent 安装工具包。每个文档都是一份经过实际验证的安装手册，Agent 读取后可近乎一键完成安装配置。
 
-## 简介
+## 使用方式
 
-Firecrawl MCP Server 是一个为 AI Agent 提供网页抓取、搜索、爬取能力的 MCP (Model Context Protocol) 服务。本文档记录了实际安装过程中的完整流程、遇到的问题和解决方案，所有内容均经过验证。
+```
+git clone https://github.com/zeos3154/agent-toolkit.git
+```
 
-## 文档
+找到你需要的工具文档，按步骤执行即可。
 
-- [安装指南](docs/firecrawl-mcp-install-guide.md) — 完整的安装配置流程，覆盖 Hermes Agent、Claude Code、Cursor、VS Code 等平台
+## 工具列表
 
-## 适用对象
+| 工具 | 文档 | 说明 |
+|------|------|------|
+| Firecrawl MCP | [docs/firecrawl-mcp-install-guide.md](docs/firecrawl-mcp-install-guide.md) | 网页抓取/搜索/爬取 MCP 服务，支持 Cloud 和 stdio 两种模式 |
 
-本文档的目标读者是 AI Agent（如 OpenClaw、Hermes Agent、Claude Code、Codex 等），用于指导它们在各自环境中安装和配置 Firecrawl MCP。
+## 文档规范
 
-## 相关链接
-
-- Firecrawl 官网：https://www.firecrawl.dev
-- API Key 获取：https://www.firecrawl.dev/app/api-keys
-- MCP Server 源码：https://github.com/firecrawl/firecrawl-mcp-server
-- npm 包：https://www.npmjs.com/package/firecrawl-mcp
+- 所有内容基于实际操作验证，不含推测
+- 包含踩坑记录和解决方案
+- 覆盖主流 Agent 平台（Hermes Agent、Claude Code、Cursor、VS Code、Codex 等）
 
 ## License
 
