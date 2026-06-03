@@ -61,12 +61,14 @@ Firecrawl MCP 有两种主要的接入模式，根据你的 AI Agent 平台选�
 
 **配置文件位置：**
 
-| 场景 | 路径 |
-|------|------|
-| 有明确 profile | `$HERMES_HOME/config.yaml` 和 `$HERMES_HOME/.env` |
-| 使用默认 profile | `~/.hermes/config.yaml` 和 `~/.hermes/.env` |
+| 场景 | 必需配置路径 | 可选 `.env` 路径 |
+|------|--------------|------------------|
+| 有明确 profile | `$HERMES_HOME/config.yaml` | `$HERMES_HOME/.env` |
+| 使用默认 profile | `~/.hermes/config.yaml` | `~/.hermes/.env` |
 
 **常见错误：** Agent 把自己当成 default profile，直接修改全局目录 `~/.hermes/`，但实际应该写到 profile 目录（如 `~/.hermes/profiles/xxx-agent/`）。
+
+**当前 Firecrawl Cloud MCP 的必需配置只有 `config.yaml` 里的 URL。** API Key 嵌在 URL 路径中，Hermes 连接 MCP 时实际读取的是 `mcp_servers.firecrawl.url`。
 
 **正确操作：**
 
@@ -76,7 +78,8 @@ echo $HERMES_HOME
 # 输出示例: /home/ubuntu/.hermes/profiles/my-agent
 
 # 2. 编辑对应的 config.yaml
-# $HERMES_HOME/config.yaml 中添加：
+# default profile: ~/.hermes/config.yaml
+# 非 default profile: $HERMES_HOME/config.yaml
 ```
 
 ```yaml
@@ -85,14 +88,7 @@ mcp_servers:
     url: https://mcp.firecrawl.dev/fc-YOUR_API_KEY/v2/mcp
 ```
 
-```bash
-# 3. 编辑对应的 .env
-# $HERMES_HOME/.env 中添加：
-```
-
-```
-FIRECRAWL_API_KEY=fc-YOUR_API_KEY
-```
+**关于 `.env`：** 对当前 Hermes 连接 Firecrawl Cloud MCP 来说，`.env` 里的 `FIRECRAWL_API_KEY=...` 不是必需项。实测临时禁用 `.env` 中的 `FIRECRAWL_API_KEY` 后，Hermes 仍可通过 `config.yaml` 的 URL 成功发现 Firecrawl 工具。只有当其他功能或其他模式明确读取该环境变量时，才需要额外设置。
 
 验证命令：
 
@@ -343,10 +339,10 @@ echo $HERMES_HOME
 
 根据输出判断：
 
-| `$HERMES_HOME` 输出 | 含义 | 配置路径 |
-|---------------------|------|----------|
-| 空 或 `~/.hermes` | default profile | `~/.hermes/config.yaml` 和 `~/.hermes/.env` |
-| `/home/xxx/.hermes/profiles/xxx-agent` | 非 default profile | `$HERMES_HOME/config.yaml` 和 `$HERMES_HOME/.env` |
+| `$HERMES_HOME` 输出 | 含义 | 必需配置路径 | 可选 `.env` 路径 |
+|---------------------|------|--------------|------------------|
+| 空 或 `~/.hermes` | default profile | `~/.hermes/config.yaml` | `~/.hermes/.env` |
+| `/home/xxx/.hermes/profiles/xxx-agent` | 非 default profile | `$HERMES_HOME/config.yaml` | `$HERMES_HOME/.env` |
 
 **错误表现：**
 - 非 default profile 的 Agent 把配置写到了 `~/.hermes/`（全局目录）
@@ -359,8 +355,11 @@ echo $HERMES_HOME
 echo $HERMES_HOME
 
 # 2. 根据输出决定写入位置
-#    - 如果输出为空或 ~/.hermes → 写到 ~/.hermes/
-#    - 如果输出是 ~/.hermes/profiles/xxx → 写到那个目录
+#    - 如果输出为空或 ~/.hermes → config.yaml 写到 ~/.hermes/
+#    - 如果输出是 ~/.hermes/profiles/xxx → config.yaml 写到那个目录
+#
+# 注意：当前 Firecrawl Cloud MCP 连接必需的是 config.yaml 中的 URL；
+# .env 中的 FIRECRAWL_API_KEY 不是此连接的必需项。
 ```
 
 **根本原因：** Agent 没有先检查 `$HERMES_HOME`，直接假设自己是 default profile。
@@ -391,7 +390,8 @@ hermes tools list | grep firecrawl   # Hermes Agent
 
 ## 九、信息来源
 
-- 本环境实际运行的 Hermes Agent 配置（`~/.hermes/config.yaml`）
+- 本环境实际运行的 Hermes Agent 配置（`config.yaml` / `$HERMES_HOME` profile 路径）
+- 通过临时禁用 `.env` 中 `FIRECRAWL_API_KEY` 验证：Firecrawl Cloud MCP 仍可通过 `mcp_servers.firecrawl.url` 成功发现工具
 - 通过 curl 对 `mcp.firecrawl.dev` 的实际 HTTP 请求验证
 - Firecrawl MCP Server 官方 GitHub 仓库 README（https://github.com/firecrawl/firecrawl-mcp-server）
 - npm registry 中的 `firecrawl-mcp` 包信息
