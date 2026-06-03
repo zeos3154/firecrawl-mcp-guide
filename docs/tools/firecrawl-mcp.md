@@ -51,7 +51,33 @@ Firecrawl MCP 有两种主要的接入模式，根据你的 AI Agent 平台选�
 
 ### 3.1 Hermes Agent 中的配置
 
-在 `~/.hermes/config.yaml` 中：
+> ⚠️ **重要：** 配置路径取决于你的 Hermes profile，不是固定的 `~/.hermes/`。
+> 先确认路径：
+> ```bash
+> echo $HERMES_HOME
+> # 如果为空，检查 ~/.hermes/profiles/ 下有哪些 profile
+> ls ~/.hermes/profiles/
+> ```
+
+**配置文件位置：**
+
+| 场景 | 路径 |
+|------|------|
+| 有明确 profile | `$HERMES_HOME/config.yaml` 和 `$HERMES_HOME/.env` |
+| 使用默认 profile | `~/.hermes/config.yaml` 和 `~/.hermes/.env` |
+
+**常见错误：** Agent 把自己当成 default profile，直接修改全局目录 `~/.hermes/`，但实际应该写到 profile 目录（如 `~/.hermes/profiles/xxx-agent/`）。
+
+**正确操作：**
+
+```bash
+# 1. 确认当前 profile 路径
+echo $HERMES_HOME
+# 输出示例: /home/ubuntu/.hermes/profiles/my-agent
+
+# 2. 编辑对应的 config.yaml
+# $HERMES_HOME/config.yaml 中添加：
+```
 
 ```yaml
 mcp_servers:
@@ -59,7 +85,10 @@ mcp_servers:
     url: https://mcp.firecrawl.dev/fc-YOUR_API_KEY/v2/mcp
 ```
 
-同时在 `~/.hermes/.env` 中设置（Hermes 的内置 web search 也需要）：
+```bash
+# 3. 编辑对应的 .env
+# $HERMES_HOME/.env 中添加：
+```
 
 ```
 FIRECRAWL_API_KEY=fc-YOUR_API_KEY
@@ -300,6 +329,32 @@ MCP Client 必须支持解析 SSE 格式，否则无法读取响应。
 - **npm 包名：** `firecrawl-mcp`（安装命令：`npx -y firecrawl-mcp`）
 - **GitHub 仓库：** `firecrawl/firecrawl-mcp-server`（https://github.com/firecrawl/firecrawl-mcp-server）
 - 两者名字不同，不要混淆
+
+### 7.6 ⚠️ 踩坑：Hermes Agent 写错配置路径
+
+**问题：** Agent 安装 Firecrawl MCP 时，把自己当成 default profile，直接修改全局目录 `~/.hermes/config.yaml` 和 `~/.hermes/.env`，但实际应该写到 profile 目录。
+
+**正确路径：** `/home/ubuntu/.hermes/profiles/xxx-agent/`（profile 目录）
+
+**错误表现：**
+- 配置写到了 `~/.hermes/config.yaml`（全局目录）
+- 实际生效的配置在 `$HERMES_HOME/config.yaml`（profile 目录）
+- 导致 MCP Server 配置不生效，工具列表中看不到 firecrawl
+
+**解决：** 在写配置前，先确认路径：
+
+```bash
+# 1. 检查环境变量
+echo $HERMES_HOME
+
+# 2. 如果为空，列出所有 profile
+ls ~/.hermes/profiles/
+
+# 3. 确认后写到正确的 profile 目录
+# 例如: ~/.hermes/profiles/my-agent/config.yaml
+```
+
+**根本原因：** Agent 没有先检查 `$HERMES_HOME` 环境变量，想当然认为配置在 `~/.hermes/`。
 
 ---
 
