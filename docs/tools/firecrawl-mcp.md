@@ -332,29 +332,38 @@ MCP Client 必须支持解析 SSE 格式，否则无法读取响应。
 
 ### 7.6 ⚠️ 踩坑：Hermes Agent 写错配置路径
 
-**问题：** Agent 安装 Firecrawl MCP 时，把自己当成 default profile，直接修改全局目录 `~/.hermes/config.yaml` 和 `~/.hermes/.env`，但实际应该写到 profile 目录。
+**问题：** Agent 安装 Firecrawl MCP 时，没有先确认自己是哪个 profile，想当然写到了错误的位置。
 
-**正确路径：** `/home/ubuntu/.hermes/profiles/xxx-agent/`（profile 目录）
-
-**错误表现：**
-- 配置写到了 `~/.hermes/config.yaml`（全局目录）
-- 实际生效的配置在 `$HERMES_HOME/config.yaml`（profile 目录）
-- 导致 MCP Server 配置不生效，工具列表中看不到 firecrawl
-
-**解决：** 在写配置前，先确认路径：
+**正确逻辑：先确认，再写入**
 
 ```bash
-# 1. 检查环境变量
+# 第一步：确认当前 profile
 echo $HERMES_HOME
-
-# 2. 如果为空，列出所有 profile
-ls ~/.hermes/profiles/
-
-# 3. 确认后写到正确的 profile 目录
-# 例如: ~/.hermes/profiles/my-agent/config.yaml
 ```
 
-**根本原因：** Agent 没有先检查 `$HERMES_HOME` 环境变量，想当然认为配置在 `~/.hermes/`。
+根据输出判断：
+
+| `$HERMES_HOME` 输出 | 含义 | 配置路径 |
+|---------------------|------|----------|
+| 空 或 `~/.hermes` | default profile | `~/.hermes/config.yaml` 和 `~/.hermes/.env` |
+| `/home/xxx/.hermes/profiles/xxx-agent` | 非 default profile | `$HERMES_HOME/config.yaml` 和 `$HERMES_HOME/.env` |
+
+**错误表现：**
+- 非 default profile 的 Agent 把配置写到了 `~/.hermes/`（全局目录）
+- 导致 MCP Server 配置不生效，工具列表中看不到 firecrawl
+
+**正确操作：**
+
+```bash
+# 1. 确认当前 profile
+echo $HERMES_HOME
+
+# 2. 根据输出决定写入位置
+#    - 如果输出为空或 ~/.hermes → 写到 ~/.hermes/
+#    - 如果输出是 ~/.hermes/profiles/xxx → 写到那个目录
+```
+
+**根本原因：** Agent 没有先检查 `$HERMES_HOME`，直接假设自己是 default profile。
 
 ---
 
