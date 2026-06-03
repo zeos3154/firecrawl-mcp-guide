@@ -31,7 +31,7 @@ git clone https://github.com/zeos3154/agent-toolkit.git
 
 | 工具 | 文档 | 说明 |
 |------|------|------|
-| Firecrawl MCP | [docs/firecrawl-mcp-install-guide.md](docs/tools/firecrawl-mcp.md) | 网页抓取/搜索/爬取 MCP 服务，支持 Cloud 和 stdio 两种模式 |
+| Firecrawl MCP | [docs/tools/firecrawl-mcp.md](docs/tools/firecrawl-mcp.md) | 网页抓取/搜索/爬取 MCP 服务，支持 Cloud 和 stdio 两种模式 |
 
 ## 文档规范
 

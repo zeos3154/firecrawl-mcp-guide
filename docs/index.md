@@ -30,3 +30,32 @@ features:
 | 工具 | 说明 |
 |------|------|
 | [Firecrawl MCP](/tools/firecrawl-mcp) | 网页抓取/搜索/爬取 MCP 服务，支持 Cloud 和 stdio 两种模式 |
+
+## 🤖 Agent 访问方式
+
+本文档站同时提供 **HTML 版本**（人类阅读）和 **原始 Markdown 版本**（Agent 读取）。
+
+### 原始 Markdown 文件
+
+Agent 可以直接获取纯文本格式的文档，无需解析 HTML：
+
+```
+https://agent-toolkit-50p.pages.dev/tools/firecrawl-mcp.md
+```
+
+**使用示例：**
+
+```bash
+# 使用 curl 获取原始 Markdown
+curl -sL 'https://agent-toolkit-50p.pages.dev/tools/firecrawl-mcp.md'
+
+# 使用 web_extract 工具（Hermes Agent）
+web_extract('https://agent-toolkit-50p.pages.dev/tools/firecrawl-mcp.md')
+```
+
+### 文件格式
+
+| 访问方式 | URL | 格式 |
+|----------|-----|------|
+| HTML（人类） | `/tools/firecrawl-mcp.html` | 渲染后的网页 |
+| Markdown（Agent） | `/tools/firecrawl-mcp.md` | 原始纯文本 |
