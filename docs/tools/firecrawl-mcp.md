@@ -14,7 +14,7 @@ next: false
 
 ## 一、前置条件
 
-- 一个 Firecrawl API Key，格式为 `fc-` 开头的字符串（例如 `fc-1562bb0a55e24080a46cbfd1d6d76774`）
+- 一个 Firecrawl API Key，格式为 `fc-` 开头的字符串（例如 `fc-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx`）
 - 获取地址：https://www.firecrawl.dev/app/api-keys
 - 需要网络能访问 `mcp.firecrawl.dev`（Cloud 模式）或本地有 Node.js 18+（stdio 模式）
 
